@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241520">
+  <meta name="description" content="Kopi Senja - pesan kopi, makanan, dan dessert favoritmu.">
+  <title>Kopi Senja - Pesan Kopi Terbaik</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23241520'/%3E%3Cpath d='M14 28h30v8a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14z' fill='%23e8b765'/%3E%3Cpath d='M44 31h4a6 6 0 0 1 0 12h-5' fill='none' stroke='%23e8b765' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="splash" hidden></div>
+
+    <main id="app">
+      <div id="view" class="view" tabindex="-1"></div>
+    </main>
+
+    <nav id="nav" aria-label="Navigasi utama">
+      <span class="ind" aria-hidden="true"></span>
+      <a href="#/" data-nav="home" aria-label="Beranda" title="Beranda"></a>
+      <a href="#/" data-nav="cari" aria-label="Cari menu" title="Cari menu"></a>
+      <a href="#/keranjang" data-nav="keranjang" aria-label="Keranjang" title="Keranjang"><b class="badge" id="badge" hidden>0</b></a>
+      <a href="#/riwayat" data-nav="riwayat" aria-label="Riwayat transaksi" title="Riwayat transaksi"></a>
+      <a href="#/kelola" data-nav="kelola" aria-label="Kelola menu" title="Kelola menu"></a>
+    </nav>
+
+    <div id="toasts" aria-live="polite"></div>
+  </div>
+
+  <script src="assets/art.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

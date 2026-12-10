@@ -1,0 +1,63 @@
+PANDUAN WEB KOPI SENJA (PHP + MySQL XAMPP)
+==========================================
+
+Web ini TIDAK dibuka dengan BlueJ. Ini web, jadi dijalankan lewat XAMPP + browser.
+(Aplikasi Java di BlueJ yang tadi tetap terpisah, tapi memakai database yang sama.)
+
+A. PASANG DI XAMPP
+   1. Ekstrak zip ini. Hasilnya folder bernama  kopi-senja
+   2. Salin (copy) folder kopi-senja ke:   C:\xampp\htdocs\
+      Hasil akhir:  C:\xampp\htdocs\kopi-senja\index.html
+   3. Buka XAMPP Control Panel -> klik Start pada  Apache  dan  MySQL (keduanya hijau).
+
+B. BUAT DATABASE (pilih salah satu)
+   Cara 1 - otomatis (paling mudah)
+      Tidak perlu apa-apa. Saat web pertama dibuka, database db_coffee_cafe dan
+      semua tabel dibuat sendiri, lengkap dengan 12 menu awal.
+
+   Cara 2 - manual lewat phpMyAdmin (untuk bukti tugas)
+      1. Buka http://localhost/phpmyadmin
+      2. Klik tab "SQL"
+      3. Buka file  database\db_coffee_cafe.sql  dengan Notepad, copy semuanya,
+         paste ke kotak SQL, klik "Kirim" / "Go".
+
+   Kalau sebelumnya sudah import database dari aplikasi Java (6 menu), jalankan
+   file SQL di atas sekali lagi supaya 6 menu kopi tambahan ikut masuk. Aman, data tidak dobel.
+
+C. BUKA WEBNYA
+   Ketik di browser:   http://localhost/kopi-senja/
+   (Jangan klik dua kali file index.html, karena PHP tidak jalan kalau begitu.)
+
+D. CARA PAKAI
+   - Beranda   : cari menu (nama / kode), filter kategori, urutkan lewat ikon di kanan atas,
+                 ketuk hati untuk favorit, ketuk tombol keranjang untuk tambah cepat.
+   - Detail    : ketuk menu -> pilih level gula (minuman), catatan, jumlah -> Tambah ke Keranjang.
+   - Keranjang : atur jumlah, isi nama + uang tunai, klik "Bayar & Cetak Struk".
+                 Dessert beli 3 atau lebih otomatis diskon 10% (sesuai soal PDF).
+   - Struk     : tampil seperti struk kasir, bisa dicetak. Transaksi tersimpan di database.
+   - Riwayat   : daftar semua transaksi dari database + ringkasan pendapatan. Ketuk untuk lihat struk lagi.
+   - Kelola    : tambah menu baru (masuk ke tabel menu_cafe) atau hapus menu.
+
+E. DATA DI DATABASE (lihat di phpMyAdmin -> db_coffee_cafe -> Browse)
+   menu_cafe          : kode, nama, kategori, harga
+   transaksi          : no struk, tanggal, pelanggan, total, diskon, uang tunai, kembalian
+   detail_transaksi   : isi tiap struk (menu, jumlah, diskon, subtotal, level gula + catatan)
+
+F. JIKA ERROR
+   - Muncul "Ups, database belum terhubung"
+        -> MySQL/Apache belum Start, atau web dibuka bukan lewat http://localhost/...
+   - "MySQL menolak login"
+        -> password MySQL kamu tidak kosong. Ubah  'pass' => ''  di file config.php.
+   - "Ekstensi PDO MySQL belum aktif"
+        -> pakai PHP bawaan XAMPP (versi 8.0 ke atas).
+   - Port Apache bentrok (80) -> ganti dulu, atau matikan program lain yang memakainya.
+   - Port MySQL bukan 3306 -> ubah 'port' di config.php.
+
+G. ISI FOLDER
+   index.html             halaman utama
+   api.php                backend (OOP: abstract class MenuCafe -> Makanan, Minuman, Dessert)
+   config.php             pengaturan koneksi database
+   assets/style.css       tampilan
+   assets/app.js          logika aplikasi
+   assets/art.js          ilustrasi menu (digambar dengan kode, tanpa foto)
+   database/*.sql         skrip database
